@@ -1,0 +1,33 @@
+# Smithery configuration for Recall do Veículo
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_veiculo_recall
+
+name: veiculo_recall-mcp
+displayName: "Recall do Veículo"
+description: >
+  Verifica se um veículo tem recall pendente a partir da placa, com montadora, nome e descrição de cada chamado de fábrica. Hospedado pela plataforma, sem credenciais, pague por consulta com crédito pré-pago.
+
+version: 0.1.0
+license: MIT
+homepage: https://github.com/mcp-dir/veiculo_recall-mcp
+repository: https://github.com/mcp-dir/veiculo_recall-mcp
+
+tags:
+  - veiculo_recall
+  - brazil
+  - horizontal
+  - read-only
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_veiculo_recall
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_veiculo_recall/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.
